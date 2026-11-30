@@ -1,0 +1,832 @@
+# Pannello di modifica (Sveltia CMS) - Il container del micio
+# Indirizzi provvisori (workers.dev): quando avrai il dominio vero, vedi LEGGIMI.md
+backend:
+  name: github
+  repo: SUPERNICO-hub/Container-del-micio
+  branch: main
+  base_url: https://sveltia-cms-auth.supernico-g.workers.dev
+site_url: https://container-del-micio.supernico-g.workers.dev
+display_url: https://container-del-micio.supernico-g.workers.dev
+locale: it
+media_folder: sites/hub/src/assets/uploads
+public_folder: /assets/uploads
+collections:
+- name: aggiornamenti
+  label: Articoli e novità
+  label_singular: articolo
+  icon: article
+  description: Scrivi qui **articoli con foto e, se vuoi, un video YouTube**. Compaiono nella pagina «Aggiornamenti»
+    del sito. Premi «Nuovo» per scriverne uno.
+  folder: sites/hub/src/posts
+  extension: md
+  format: frontmatter
+  create: true
+  slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
+  summary: '{{title}}  ({{date}})'
+  thumbnail: image
+  preview_path: /blog/{{slug}}/
+  sortable_fields:
+  - date
+  - title
+  fields:
+  - label: Titolo
+    name: title
+    widget: string
+  - label: Data
+    name: date
+    widget: datetime
+    date_format: YYYY-MM-DD
+    time_format: false
+    format: YYYY-MM-DD
+  - label: Riassunto breve (si vede nell'elenco)
+    name: summary
+    widget: text
+    required: false
+    hint: 'Una o due frasi: compaiono nell''elenco degli aggiornamenti.'
+  - label: Foto di copertina (in cima all'articolo)
+    name: image
+    widget: image
+    required: false
+    hint: 'Una foto qualsiasi: il sito la ridimensiona da solo.'
+  - label: Video YouTube (al posto della foto di copertina)
+    name: youtube
+    widget: string
+    required: false
+    hint: Incolla il link del video (anche quello corto youtu.be). Se c'è, il video prende il posto della
+      foto in cima.
+  - label: Testo dell'articolo
+    name: body
+    widget: markdown
+    editor_components: []
+    buttons:
+    - bold
+    - italic
+    - link
+    - heading-two
+    - bulleted-list
+    - numbered-list
+    - quote
+  - label: Foto sotto il testo (con didascalia)
+    name: gallery
+    widget: list
+    fields:
+    - label: Foto
+      name: image
+      widget: image
+    - label: Didascalia
+      name: caption
+      widget: string
+      required: false
+    required: false
+    hint: Foto da mostrare in fondo all'articolo, ognuna con la sua didascalia.
+  - label: Stile solo di questo articolo (facoltativo)
+    name: aspetto
+    widget: object
+    required: false
+    collapsed: true
+    hint: 'Lascia chiuso se non serve. Cambia solo quello che vuoi: il resto resta come nel sito.'
+    fields:
+    - label: Tema di partenza
+      name: preset
+      widget: select
+      options:
+      - label: Come nel resto del sito
+        value: tema
+      - label: Banco di lavoro (verde e giallo)
+        value: banco
+      - label: Acqua e vetro (petrolio e azzurro)
+        value: acqua
+      - label: Stagno (rosso e verde scuro)
+        value: stagno
+      - label: Fienile (legno e ocra)
+        value: fienile
+      - label: Industriale (nero, arancio, giallo)
+        value: industriale
+      - label: Notte (sfondo scuro)
+        value: notte
+      - label: Minimale (blu e bianco caldo)
+        value: minimale
+      default: tema
+      required: false
+      hint: 'Se scegli un altro tema, i colori personalizzati del sito non si applicano a questa pagina:
+        parte da quel tema.'
+    - label: Sfondo
+      name: paper
+      widget: color
+      required: false
+      allowInput: true
+      enableAlpha: false
+      hint: Lascia vuoto per usare il colore del resto del sito. Se il testo diventa poco leggibile, il
+        sito lo corregge da solo.
+    - label: Testo
+      name: ink
+      widget: color
+      required: false
+      allowInput: true
+      enableAlpha: false
+      hint: Lascia vuoto per usare il colore del resto del sito. Se il testo diventa poco leggibile, il
+        sito lo corregge da solo.
+    - label: Colore principale (pulsanti e dettagli)
+      name: accent
+      widget: color
+      required: false
+      allowInput: true
+      enableAlpha: false
+      hint: Lascia vuoto per usare il colore del resto del sito. Se il testo diventa poco leggibile, il
+        sito lo corregge da solo.
+    - label: Evidenziatore
+      name: hi
+      widget: color
+      required: false
+      allowInput: true
+      enableAlpha: false
+      hint: Lascia vuoto per usare il colore del resto del sito. Se il testo diventa poco leggibile, il
+        sito lo corregge da solo.
+    - label: Colore scuro (riquadri e sfondi scuri)
+      name: dark
+      widget: color
+      required: false
+      allowInput: true
+      enableAlpha: false
+      hint: Lascia vuoto per usare il colore del resto del sito. Se il testo diventa poco leggibile, il
+        sito lo corregge da solo.
+    - label: Caratteri
+      name: font
+      widget: select
+      options:
+      - label: Come nel resto del sito
+        value: tema
+      - label: 'Officina: titoli slab, testo grotesk'
+        value: officina
+      - label: 'Morbido: titoli serif caldi'
+        value: morbido
+      - label: 'Tecnico: geometrico'
+        value: tecnico
+      - label: 'Robusto: slab e testo amichevole'
+        value: robusto
+      - label: 'Elegante: titoli serif classici'
+        value: elegante
+      - label: 'Industriale: stretto da cartello'
+        value: industriale
+      default: tema
+      required: false
+    - label: Decorazione sotto il menu e sopra il piè di pagina
+      name: ruler
+      widget: select
+      default: tema
+      required: false
+      options:
+      - label: Come nel resto del sito
+        value: tema
+      - label: Righello (da banco di lavoro)
+        value: 'on'
+      - label: Onde
+        value: onde
+      - label: Scaglie (come i koi)
+        value: scaglie
+      - label: Gocce
+        value: gocce
+      - label: Piastrelle
+        value: piastrelle
+      - label: Linea tratteggiata
+        value: tratteggio
+      - label: Nessuna
+        value: 'off'
+    - label: Etichette e nastro adesivo
+      name: tape
+      widget: select
+      default: tema
+      required: false
+      options:
+      - label: Come nel resto del sito
+        value: tema
+      - label: Nastro di carta
+        value: 'on'
+      - label: Pillola arrotondata
+        value: pill
+      - label: Semplice
+        value: 'off'
+    - label: Cornice delle foto
+      name: frame
+      widget: select
+      default: tema
+      required: false
+      options:
+      - label: Come nel resto del sito
+        value: tema
+      - label: Inclinata, con nastro
+        value: tilt
+      - label: Dritta
+        value: flat
+      - label: Nessuna cornice
+        value: plain
+    - label: Ombra dei pulsanti
+      name: shadow
+      widget: select
+      default: tema
+      required: false
+      options:
+      - label: Come nel resto del sito
+        value: tema
+      - label: Marcata
+        value: strong
+      - label: Leggera
+        value: light
+      - label: Nessuna
+        value: none
+    - label: Angoli
+      name: radius
+      widget: select
+      default: tema
+      required: false
+      options:
+      - label: Come nel resto del sito
+        value: tema
+      - label: Netti
+        value: '0'
+      - label: Appena arrotondati
+        value: '4'
+      - label: Arrotondati
+        value: '8'
+      - label: Molto arrotondati
+        value: '20'
+    - label: Prima sezione
+      name: hero
+      widget: select
+      default: tema
+      required: false
+      options:
+      - label: Come nel resto del sito
+        value: tema
+      - label: Su fondo chiaro
+        value: light
+      - label: Su fondo scuro
+        value: dark
+- name: pagine
+  label: Pagine del sito
+  icon: web
+  description: I **testi e le foto delle pagine**.
+  files:
+  - name: home
+    label: Pagina principale (la prima che si vede)
+    file: sites/hub/src/_data/home.json
+    format: json
+    fields:
+    - label: 'In alto: Etichetta sul nastro'
+      name: hero_tag
+      widget: string
+    - label: 'In alto: Titolo'
+      name: hero_title
+      widget: string
+    - label: 'In alto: Testo di apertura'
+      name: hero_text
+      widget: text
+    - label: 'In alto: Testo del pulsante principale'
+      name: hero_cta
+      widget: string
+    - label: 'In alto: Foto'
+      name: hero_image
+      widget: image
+      required: false
+    - label: 'In alto: Didascalia della foto'
+      name: hero_caption
+      widget: string
+    - label: 'Aggiornamenti: Titolo'
+      name: updates_title
+      widget: string
+    - label: 'Aggiornamenti: Sottotitolo'
+      name: updates_text
+      widget: string
+    - label: 'Progetti: Titolo'
+      name: projects_title
+      widget: string
+    - label: 'Progetti: Sottotitolo'
+      name: projects_text
+      widget: string
+    - label: 'Progetti: Elenco dei progetti'
+      name: projects
+      widget: list
+      fields:
+      - label: Titolo
+        name: title
+        widget: string
+      - label: Descrizione
+        name: text
+        widget: text
+      - label: Indirizzo del sito
+        name: url
+        widget: string
+      - label: Testo del pulsante
+        name: cta
+        widget: string
+    - label: 'Chi sono: Titolo'
+      name: about_title
+      widget: string
+    - label: 'Chi sono: Testo'
+      name: about_text
+      widget: text
+      hint: Una riga vuota separa i paragrafi.
+    - label: 'Chi sono: Foto «Chi sono»'
+      name: about_image
+      widget: image
+      required: false
+    - label: 'Contatti: Titolo'
+      name: contact_title
+      widget: string
+    - label: 'Contatti: Testo'
+      name: contact_text
+      widget: text
+    preview_path: /
+  - name: struttura
+    label: Ordine delle sezioni della pagina principale
+    file: sites/hub/src/_data/struttura.json
+    format: json
+    fields:
+    - label: Sezioni
+      name: sections
+      widget: list
+      fields:
+      - label: Sezione
+        name: id
+        widget: select
+        options:
+        - label: Aggiornamenti
+          value: aggiornamenti
+        - label: Progetti
+          value: progetti
+        - label: Chi sono
+          value: chi-sono
+        - label: Contatti
+          value: contatti
+      - label: Mostra
+        name: show
+        widget: boolean
+        default: true
+      allow_add: false
+      summary: '{{fields.id}}'
+      hint: Trascina per cambiare l'ordine, usa l'interruttore per mostrare o nascondere. L'apertura della
+        pagina resta sempre in alto e le voci del menu delle sezioni nascoste spariscono da sole.
+    preview_path: /
+- name: aspetto
+  label: Aspetto e stile
+  icon: palette
+  description: '**Colori, caratteri e decorazioni**: per tutto il sito oppure per una pagina sola.'
+  files:
+  - name: aspetto
+    label: Colori, caratteri e stile (tutto il sito)
+    file: sites/hub/src/_data/theme.json
+    format: json
+    fields:
+    - label: Tema di partenza
+      name: preset
+      widget: select
+      options:
+      - label: Banco di lavoro (verde e giallo)
+        value: banco
+      - label: Acqua e vetro (petrolio e azzurro)
+        value: acqua
+      - label: Stagno (rosso e verde scuro)
+        value: stagno
+      - label: Fienile (legno e ocra)
+        value: fienile
+      - label: Industriale (nero, arancio, giallo)
+        value: industriale
+      - label: Notte (sfondo scuro)
+        value: notte
+      - label: Minimale (blu e bianco caldo)
+        value: minimale
+      default: banco
+      hint: Scegli un tema e poi, se vuoi, cambia i singoli colori, i caratteri e le decorazioni qui sotto.
+    - label: Sfondo
+      name: paper
+      widget: color
+      required: false
+      allowInput: true
+      enableAlpha: false
+      hint: Lascia vuoto per usare il colore del tema. Se il testo diventa poco leggibile, il sito lo
+        corregge da solo.
+    - label: Testo
+      name: ink
+      widget: color
+      required: false
+      allowInput: true
+      enableAlpha: false
+      hint: Lascia vuoto per usare il colore del tema. Se il testo diventa poco leggibile, il sito lo
+        corregge da solo.
+    - label: Colore principale (pulsanti e dettagli)
+      name: accent
+      widget: color
+      required: false
+      allowInput: true
+      enableAlpha: false
+      hint: Lascia vuoto per usare il colore del tema. Se il testo diventa poco leggibile, il sito lo
+        corregge da solo.
+    - label: Evidenziatore
+      name: hi
+      widget: color
+      required: false
+      allowInput: true
+      enableAlpha: false
+      hint: Lascia vuoto per usare il colore del tema. Se il testo diventa poco leggibile, il sito lo
+        corregge da solo.
+    - label: Colore scuro (riquadri e sfondi scuri)
+      name: dark
+      widget: color
+      required: false
+      allowInput: true
+      enableAlpha: false
+      hint: Lascia vuoto per usare il colore del tema. Se il testo diventa poco leggibile, il sito lo
+        corregge da solo.
+    - label: Caratteri
+      name: font
+      widget: select
+      options:
+      - label: Come nel tema
+        value: tema
+      - label: 'Officina: titoli slab, testo grotesk'
+        value: officina
+      - label: 'Morbido: titoli serif caldi'
+        value: morbido
+      - label: 'Tecnico: geometrico'
+        value: tecnico
+      - label: 'Robusto: slab e testo amichevole'
+        value: robusto
+      - label: 'Elegante: titoli serif classici'
+        value: elegante
+      - label: 'Industriale: stretto da cartello'
+        value: industriale
+      default: tema
+      required: false
+    - label: Decorazione sotto il menu e sopra il piè di pagina
+      name: ruler
+      widget: select
+      default: tema
+      required: false
+      options:
+      - label: Come nel tema
+        value: tema
+      - label: Righello (da banco di lavoro)
+        value: 'on'
+      - label: Onde
+        value: onde
+      - label: Scaglie (come i koi)
+        value: scaglie
+      - label: Gocce
+        value: gocce
+      - label: Piastrelle
+        value: piastrelle
+      - label: Linea tratteggiata
+        value: tratteggio
+      - label: Nessuna
+        value: 'off'
+    - label: Etichette e nastro adesivo
+      name: tape
+      widget: select
+      default: tema
+      required: false
+      options:
+      - label: Come nel tema
+        value: tema
+      - label: Nastro di carta
+        value: 'on'
+      - label: Pillola arrotondata
+        value: pill
+      - label: Semplice
+        value: 'off'
+    - label: Cornice delle foto
+      name: frame
+      widget: select
+      default: tema
+      required: false
+      options:
+      - label: Come nel tema
+        value: tema
+      - label: Inclinata, con nastro
+        value: tilt
+      - label: Dritta
+        value: flat
+      - label: Nessuna cornice
+        value: plain
+    - label: Ombra dei pulsanti
+      name: shadow
+      widget: select
+      default: tema
+      required: false
+      options:
+      - label: Come nel tema
+        value: tema
+      - label: Marcata
+        value: strong
+      - label: Leggera
+        value: light
+      - label: Nessuna
+        value: none
+    - label: Angoli
+      name: radius
+      widget: select
+      default: tema
+      required: false
+      options:
+      - label: Come nel tema
+        value: tema
+      - label: Netti
+        value: '0'
+      - label: Appena arrotondati
+        value: '4'
+      - label: Arrotondati
+        value: '8'
+      - label: Molto arrotondati
+        value: '20'
+    - label: Prima sezione
+      name: hero
+      widget: select
+      default: tema
+      required: false
+      options:
+      - label: Come nel tema
+        value: tema
+      - label: Su fondo chiaro
+        value: light
+      - label: Su fondo scuro
+        value: dark
+  - name: pagine
+    label: Stile di una pagina sola (facoltativo)
+    file: sites/hub/src/_data/pagine.json
+    format: json
+    fields:
+    - label: Pagine con un aspetto diverso
+      name: pagine
+      widget: list
+      fields:
+      - label: Pagina
+        name: pagina
+        widget: select
+        options:
+        - label: Pagina principale
+          value: /
+        - label: Elenco degli aggiornamenti
+          value: /blog/
+        - label: Tutti gli articoli
+          value: /blog/*
+        - label: Privacy
+          value: /privacy/
+        - label: Pagina «Grazie»
+          value: /grazie/
+      - label: Tema di partenza
+        name: preset
+        widget: select
+        options:
+        - label: Come nel resto del sito
+          value: tema
+        - label: Banco di lavoro (verde e giallo)
+          value: banco
+        - label: Acqua e vetro (petrolio e azzurro)
+          value: acqua
+        - label: Stagno (rosso e verde scuro)
+          value: stagno
+        - label: Fienile (legno e ocra)
+          value: fienile
+        - label: Industriale (nero, arancio, giallo)
+          value: industriale
+        - label: Notte (sfondo scuro)
+          value: notte
+        - label: Minimale (blu e bianco caldo)
+          value: minimale
+        default: tema
+        required: false
+        hint: 'Se scegli un altro tema, i colori personalizzati del sito non si applicano a questa pagina:
+          parte da quel tema.'
+      - label: Sfondo
+        name: paper
+        widget: color
+        required: false
+        allowInput: true
+        enableAlpha: false
+        hint: Lascia vuoto per usare il colore del resto del sito. Se il testo diventa poco leggibile,
+          il sito lo corregge da solo.
+      - label: Testo
+        name: ink
+        widget: color
+        required: false
+        allowInput: true
+        enableAlpha: false
+        hint: Lascia vuoto per usare il colore del resto del sito. Se il testo diventa poco leggibile,
+          il sito lo corregge da solo.
+      - label: Colore principale (pulsanti e dettagli)
+        name: accent
+        widget: color
+        required: false
+        allowInput: true
+        enableAlpha: false
+        hint: Lascia vuoto per usare il colore del resto del sito. Se il testo diventa poco leggibile,
+          il sito lo corregge da solo.
+      - label: Evidenziatore
+        name: hi
+        widget: color
+        required: false
+        allowInput: true
+        enableAlpha: false
+        hint: Lascia vuoto per usare il colore del resto del sito. Se il testo diventa poco leggibile,
+          il sito lo corregge da solo.
+      - label: Colore scuro (riquadri e sfondi scuri)
+        name: dark
+        widget: color
+        required: false
+        allowInput: true
+        enableAlpha: false
+        hint: Lascia vuoto per usare il colore del resto del sito. Se il testo diventa poco leggibile,
+          il sito lo corregge da solo.
+      - label: Caratteri
+        name: font
+        widget: select
+        options:
+        - label: Come nel resto del sito
+          value: tema
+        - label: 'Officina: titoli slab, testo grotesk'
+          value: officina
+        - label: 'Morbido: titoli serif caldi'
+          value: morbido
+        - label: 'Tecnico: geometrico'
+          value: tecnico
+        - label: 'Robusto: slab e testo amichevole'
+          value: robusto
+        - label: 'Elegante: titoli serif classici'
+          value: elegante
+        - label: 'Industriale: stretto da cartello'
+          value: industriale
+        default: tema
+        required: false
+      - label: Decorazione sotto il menu e sopra il piè di pagina
+        name: ruler
+        widget: select
+        default: tema
+        required: false
+        options:
+        - label: Come nel resto del sito
+          value: tema
+        - label: Righello (da banco di lavoro)
+          value: 'on'
+        - label: Onde
+          value: onde
+        - label: Scaglie (come i koi)
+          value: scaglie
+        - label: Gocce
+          value: gocce
+        - label: Piastrelle
+          value: piastrelle
+        - label: Linea tratteggiata
+          value: tratteggio
+        - label: Nessuna
+          value: 'off'
+      - label: Etichette e nastro adesivo
+        name: tape
+        widget: select
+        default: tema
+        required: false
+        options:
+        - label: Come nel resto del sito
+          value: tema
+        - label: Nastro di carta
+          value: 'on'
+        - label: Pillola arrotondata
+          value: pill
+        - label: Semplice
+          value: 'off'
+      - label: Cornice delle foto
+        name: frame
+        widget: select
+        default: tema
+        required: false
+        options:
+        - label: Come nel resto del sito
+          value: tema
+        - label: Inclinata, con nastro
+          value: tilt
+        - label: Dritta
+          value: flat
+        - label: Nessuna cornice
+          value: plain
+      - label: Ombra dei pulsanti
+        name: shadow
+        widget: select
+        default: tema
+        required: false
+        options:
+        - label: Come nel resto del sito
+          value: tema
+        - label: Marcata
+          value: strong
+        - label: Leggera
+          value: light
+        - label: Nessuna
+          value: none
+      - label: Angoli
+        name: radius
+        widget: select
+        default: tema
+        required: false
+        options:
+        - label: Come nel resto del sito
+          value: tema
+        - label: Netti
+          value: '0'
+        - label: Appena arrotondati
+          value: '4'
+        - label: Arrotondati
+          value: '8'
+        - label: Molto arrotondati
+          value: '20'
+      - label: Prima sezione
+        name: hero
+        widget: select
+        default: tema
+        required: false
+        options:
+        - label: Come nel resto del sito
+          value: tema
+        - label: Su fondo chiaro
+          value: light
+        - label: Su fondo scuro
+          value: dark
+      label_singular: pagina
+      summary: '{{fields.pagina}}'
+      hint: 'Aggiungi una pagina e cambia solo quello che vuoi: tutto il resto resta come nell''aspetto
+        del sito. Per cambiare un solo articolo, usa il campo «Aspetto di questo articolo» dentro l''articolo.'
+- name: contatti
+  label: Contatti e dati
+  icon: contact_page
+  description: La tua **email, il WhatsApp**, il modulo di contatto e il menu in alto.
+  files:
+  - name: sito
+    label: I miei contatti e dati del sito (email, WhatsApp, modulo)
+    file: sites/hub/src/_data/site.json
+    format: json
+    fields:
+    - label: Nome del sito
+      name: name
+      widget: string
+    - label: Frase di presentazione
+      name: tagline
+      widget: text
+      hint: Compare nei risultati di Google e nelle anteprime quando condividi il sito.
+    - label: Tuo nome e cognome
+      name: owner_name
+      widget: string
+      required: false
+      hint: Serve per la pagina Privacy.
+    - label: Email
+      name: email
+      widget: string
+      required: false
+    - label: WhatsApp
+      name: whatsapp
+      widget: string
+      required: false
+      hint: Con prefisso, per esempio 393331234567 (senza + e senza spazi).
+    - label: Telefono
+      name: phone
+      widget: string
+      required: false
+      hint: Per esempio +39 333 123 4567.
+    - label: Chiave modulo di contatto (Web3Forms)
+      name: web3forms_key
+      widget: string
+      required: false
+      hint: Si ottiene gratis su web3forms.com inserendo la tua email. Senza questa chiave il modulo resta
+        spento.
+    - label: Codice statistiche (Cloudflare Web Analytics)
+      name: analytics_token
+      widget: string
+      required: false
+      hint: Facoltativo. Lascia vuoto se non vuoi le statistiche.
+    - label: Indirizzo del sito
+      name: url
+      widget: string
+      required: false
+      hint: Per esempio https://dominio.it (senza / finale).
+    - label: Frase nel piè di pagina
+      name: footer_text
+      widget: string
+    - label: Voci del menu in alto
+      name: nav
+      widget: list
+      fields:
+      - label: Voce
+        name: label
+        widget: string
+      - label: Collegamento
+        name: url
+        widget: string
+      hint: 'Cambialo solo se serve: «/blog/» è la pagina Aggiornamenti.'
+    - label: Tema
+      name: theme
+      widget: hidden
+    - label: Identificativo
+      name: key
+      widget: hidden
+    - label: Indirizzo del sito principale
+      name: hub_url
+      widget: hidden
+    - label: Nome del sito principale
+      name: hub_name
+      widget: hidden
